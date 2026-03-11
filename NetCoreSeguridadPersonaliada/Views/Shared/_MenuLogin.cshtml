@@ -1,0 +1,23 @@
+﻿@if (Context.User.Identity.IsAuthenticated == false)
+{
+    <li class="nav-link text-info">
+        <a class="nav-link"
+           asp-controller="Usuarios"
+           asp-action="Perfil">
+            Log in
+        </a>
+    </li>
+}
+else
+{
+    <li class="nav-link text-info">
+        <a class="nav-link"
+           asp-controller="Managed"
+           asp-action="Logout">
+            Log Out
+        </a>
+        <span style="color:blue">
+            @Context.User.Identity.Name
+        </span>
+    </li>
+}
